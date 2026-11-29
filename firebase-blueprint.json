@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role (admin or tenant)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "tenant"] },
+        "phone": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "email", "role"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Property managed under Bilo Properties (Commune or Flat)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "codePrefix": { "type": "string" },
+        "address": { "type": "string" },
+        "classification": { "type": "string", "enum": ["commune", "flat"] },
+        "fullUnitPrice": { "type": "number" },
+        "totalRooms": { "type": "number" },
+        "hasGarage": { "type": "boolean" },
+        "garageDoorsCount": { "type": "number" },
+        "sharedBathrooms": { "type": "number" },
+        "sharedToilets": { "type": "number" },
+        "sharedKitchens": { "type": "number" },
+        "description": { "type": "string" },
+        "amenities": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "classification", "totalRooms"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Individual room or bachelor unit within a property",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "roomNumber": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["room", "bachelor"] },
+        "price": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "occupied", "maintenance"] },
+        "currentTenantId": { "type": "string" },
+        "currentTenantName": { "type": "string" },
+        "keyTagId": { "type": "string" },
+        "notes": { "type": "string" },
+        "photos": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "propertyId", "roomNumber", "type", "price", "status"]
+    },
+    "GarageBay": {
+      "title": "GarageBay",
+      "description": "Garage unit or door attached to a property",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "assignedTenantId": { "type": "string" },
+        "assignedTenantName": { "type": "string" },
+        "status": { "type": "string", "enum": ["available", "assigned"] },
+        "keyTagId": { "type": "string" }
+      },
+      "required": ["id", "propertyId", "code"]
+    },
+    "PropertyKey": {
+      "title": "PropertyKey",
+      "description": "Physical key asset (communal or room-specific) with inventory quantity tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "scope": { "type": "string", "enum": ["communal", "room_specific"] },
+        "roomId": { "type": "string" },
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "keyNumber": { "type": "string" },
+        "type": { "type": "string" },
+        "category": { "type": "string" },
+        "totalQuantity": { "type": "number" },
+        "assignedCount": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "propertyId", "name", "code", "totalQuantity"]
+    },
+    "LeaseTemplate": {
+      "title": "LeaseTemplate",
+      "description": "Versioned master lease agreement template for unit types (room, bachelor, flat) auto-populated upon assignment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "version": { "type": "string" },
+        "leaseType": { "type": "string", "enum": ["room", "bachelor", "flat", "all"] },
+        "propertyId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "specialConditions": { "type": "string" },
+        "standardClauses": { "type": "array" },
+        "durationMonths": { "type": "number" },
+        "depositMultiplier": { "type": "number" },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "version", "leaseType"]
+    },
+    "LeaseAgreement": {
+      "title": "LeaseAgreement",
+      "description": "Lease contract linking tenant to room/flat with price, key bundle, versioning and immutable signed snapshot",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "templateId": { "type": "string" },
+        "leaseType": { "type": "string", "enum": ["room", "bachelor", "flat"] },
+        "version": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "propertyName": { "type": "string" },
+        "propertyAddress": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "unitTitle": { "type": "string" },
+        "tenantId": { "type": "string" },
+        "tenantName": { "type": "string" },
+        "tenantEmail": { "type": "string" },
+        "tenantPhone": { "type": "string" },
+        "tenantIdNumber": { "type": "string" },
+        "monthlyRent": { "type": "number" },
+        "deposit": { "type": "number" },
+        "garageAssigned": { "type": "boolean" },
+        "garageCode": { "type": "string" },
+        "keysIncluded": { "type": "array" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "pending_signature", "active", "terminated"] },
+        "termsVersion": { "type": "string" },
+        "signedDate": { "type": "string" },
+        "signatureName": { "type": "string" },
+        "snapshot": { "type": "object" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "propertyId", "tenantId", "monthlyRent", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "User" },
+      "description": "User profile with role"
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "Property" },
+      "description": "Properties managed in Bilo Properties"
+    },
+    "/propertyKeys/{keyId}": {
+      "schema": { "$ref": "PropertyKey" },
+      "description": "Physical keys (communal and room-specific) with total inventory count and assignments"
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "Room" },
+      "description": "Rooms and bachelors linked to properties"
+    },
+    "/garages/{garageId}": {
+      "schema": { "$ref": "GarageBay" },
+      "description": "Garage bays linked to properties"
+    },
+    "/leaseTemplates/{templateId}": {
+      "schema": { "$ref": "LeaseTemplate" },
+      "description": "Master versioned templates for room, bachelor, and flat contracts"
+    },
+    "/leases/{leaseId}": {
+      "schema": { "$ref": "LeaseAgreement" },
+      "description": "Lease agreements linking tenant to room and rent"
+    }
+  }
+}
